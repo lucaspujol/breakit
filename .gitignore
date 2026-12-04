@@ -1,6 +1,9 @@
 # build
 build/
 
+# binaries
+test01
+
 # Prerequisites
 *.d
 
