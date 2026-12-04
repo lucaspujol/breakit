@@ -18,3 +18,8 @@ target_compile_options(breakit PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall -Wextra -Wpedantic>
     $<$<CXX_COMPILER_ID:MSVC>:/W4>
 )
+
+add_library(clap INTERFACE)
+target_include_directories(clap SYSTEM INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/vendor)
+
+target_link_libraries(breakit PRIVATE clap)
