@@ -89,6 +89,8 @@ int main(int argc, char **argv) {
     if (help) { std::cout << app.help();  return 0; }
     if (!ok)  { std::cerr << app.error(); return 1; }
 
+    // command breakdown:
+    // COMPILER -include BREAKIT_H SOURCE_FILES.C -o OUTPUT_BINARY
     Outcome build = run({"gcc", "-include", "include/breakit.h", "examples/test01.c", "include/breakit.c", "-o", "test01"}, false);
     if (build.kind != Outcome::Kind::Exited || build.exit_code != 0) {
         std::cerr << "build failed: " << describe(build) << "\n";
