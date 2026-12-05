@@ -5,7 +5,7 @@
 ## Context
 - Other mutation testing tools I've found have some kind of lore to it: mutmut
   creates "little mutants" trying to survive your code; Cosmic Ray is (likely)
-  named after the famous story of the Super Mario 64 "upwarp", cause by a cosmic
+  named after the famous story of the Super Mario 64 "upwarp", caused by a cosmic
   ray flipping a bit in memory.
 - breakit does something close to *poisoning*: the call still happens, but it
   returns something bad, and we watch how the program reacts.
@@ -47,8 +47,8 @@ patient zero: my_strdup()
 - Another theme. Still open.
 
 ## Additional info
-A story i found particulary fitting is the one of Mithridates VI, king of Pontus,
+A story I found particularly fitting is the one of Mithridates VI, king of Pontus,
 who was said to have built up an immunity to poisons by taking small doses of them
 over time. However, the word "mithridate" or "mithri" is not widely known, and doesn't
-sound particulary great or memorable. Would also be hard for french students to pronounce
+sound particularly great or memorable. Would also be hard for French students to pronounce
 the "th" too xD.

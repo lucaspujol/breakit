@@ -4,7 +4,7 @@
 
 ## Context
 - The record run only finds the fallible calls that the run actually reaches.
-- `./my_ls` doesn't reach the `opendir`call, whereas `./my_ls -l dir` does.
+- `./my_ls` doesn't reach the `opendir` call, whereas `./my_ls -l dir` does.
   A single run caps the number of failure points breakit can test.
 - Each run needs its own args, stdin, expected exit code and timeout.
 

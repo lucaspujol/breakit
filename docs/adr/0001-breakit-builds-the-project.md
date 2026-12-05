@@ -23,7 +23,7 @@ file, with its own flags. The student's Makefile is never used.
 
 ## Alternatives rejected
 - **Run the student's `make` with injected `CFLAGS`:** many Makefiles ignore or
-  override `CFLAGS`. Failures would look like breakit bugs. And as mentionned earlier,
-  student's Makefiles are inconsistent and unreliable.
+  override `CFLAGS`. Failures would look like breakit bugs. And as mentioned earlier,
+  students' Makefiles are inconsistent and unreliable.
 - **Work on a prebuilt binary only:** no control over `-g` or interception;
   forces a runtime-only approach (`LD_PRELOAD` as an alternative).
