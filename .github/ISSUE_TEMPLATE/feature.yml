@@ -1,0 +1,23 @@
+name: Feature
+description: Something breakit should do
+type: Feature
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+      description: What should breakit do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Which student problem does this solve?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Module
+      options: [cli, config, build, runtime, runner, planner, judge, report, store, docs, not sure]
