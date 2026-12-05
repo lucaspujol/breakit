@@ -1,0 +1,31 @@
+name: Bug
+description: breakit did something wrong
+type: Bug
+labels: [bug]
+body:
+  - type: input
+    id: command
+    attributes:
+      label: Command run
+      placeholder: breakit ./my_ls -l
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+      description: Paste the output. Use `--details` if relevant.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: breakit version
+      placeholder: output of `breakit --version`, or the commit hash
