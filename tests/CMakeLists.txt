@@ -8,6 +8,7 @@ FetchContent_Declare(Catch2
 FetchContent_MakeAvailable(Catch2)
 
 add_executable(breakit_tests
+    config/test_load.cpp
     config/test_sources.cpp
 )
 
