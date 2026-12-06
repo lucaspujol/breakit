@@ -15,7 +15,7 @@ Stages exchange plain data types: `Project`, `Scenario`, `CallSite`,
 | Module      | Responsibility                                        | May know about       |
 |-------------|-------------------------------------------------------|----------------------|
 | `cli`       | parse commands, wire the pipeline                     | all modules          |
-| `config`    | file → `Project` + `Scenario[]`, defaults, validation | cord-cpp             |
+| `config`    | file → `Project` + `Scenario[]`, defaults, validation | cord                 |
 | `build`     | `Project` → binary in `.breakit/build/`               | interception backend |
 | `runtime/`  | C injection layer linked into the target              | `protocol` only      |
 | `protocol`  | event format, env var names (shared C / C++)          | nothing              |

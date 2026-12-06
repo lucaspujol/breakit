@@ -43,7 +43,7 @@ Accepted ADRs are never edited silently: write a new one that supersedes them.
   layer at build time.
 - **Build config file:** the project describes its sources (and later args,
   stdin, expected exit code) in a small config file, parsed with
-  [cord-cpp](https://github.com/louisbgl/cord-cpp) (branch `v2`). Aim for a file
+  [cord](https://github.com/louisbgl/cord) (`v2`, pinned to a release tag). Aim for a file
   so short that a sensible default can be generated for the student.
 - **Only the student's own calls are failed.** Calls made inside libc or other
   third-party code (e.g. `printf` allocating internally) must never be failed or
