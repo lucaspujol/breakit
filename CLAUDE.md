@@ -70,6 +70,9 @@ Accepted ADRs are never edited silently: write a new one that supersedes them.
 - **Leaks are first-class findings.** At Epitech a leak counts as a defect even
   on the error path just before `exit(84)`. 💧 is reported with the same weight as
   the other verdicts.
+- **Results store:** a cord document under `.breakit/`, same library as the
+  config: a versioned list of findings
+  ([0010](docs/adr/0010-single-format-library.md)).
 - **Front end:** C++20 + CMake. CLI parsing with the vendored `clap.hpp`.
 
 ## Core concepts
@@ -169,16 +172,14 @@ Keep this list current. Move an item to "Decisions taken" once settled.
    reachable at exit)?
 5. **Config file details:** exact key names and defaults; how much of it
    `breakit init` can generate.
-6. **Store format:** cord (if v2 can write files) or a plain line format
-   ([0010](docs/adr/0010-single-format-library.md), Proposed).
-7. **`breakit ./my_program args` without a config:** find the sources
+6. **`breakit ./my_program args` without a config:** find the sources
    automatically, or require a config?
-8. **Lore and voice:** poison vocabulary or plain words
+7. **Lore and voice:** poison vocabulary or plain words
    ([0011](docs/adr/0011-lore-and-voice.md), Proposed).
-9. **Score vs counts.** Show "41/52 handled" or only counts?
-10. **Legitimate failures,** e.g. failing at startup then exiting 84 must count
-    as ✅.
-11. **Binary, Criterion tests, or both** as the v1 target.
+8. **Score vs counts.** Show "41/52 handled" or only counts?
+9. **Legitimate failures,** e.g. failing at startup then exiting 84 must count
+   as ✅.
+10. **Binary, Criterion tests, or both** as the v1 target.
 
 ## Project tracking and workflow
 - Board: [GitHub project "breakit"](https://github.com/users/lucaspujol/projects/5).

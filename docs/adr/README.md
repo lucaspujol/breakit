@@ -17,7 +17,7 @@ Short records of *why* breakit is built the way it is. The code says how; these 
 | 0007 | [Module boundaries](0007-module-boundaries.md)                    | Accepted |
 | 0008 | [The judge is a list of checks](0008-judge-as-check-list.md)      | Accepted |
 | 0009 | [Every on-disk format is versioned](0009-versioned-formats.md)    | Accepted |
-| 0010 | [One format library for config and store](0010-single-format-library.md) | Proposed |
+| 0010 | [One format library for config and store](0010-single-format-library.md) | Accepted |
 | 0011 | [Lore and voice](0011-lore-and-voice.md)                          | Proposed |
 
 ## Template
