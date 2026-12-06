@@ -26,6 +26,7 @@ target_include_directories(cord SYSTEM INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/ven
 
 # Everything but main, so the tests link the same code
 add_library(breakit_core STATIC
+    src/config/config.cpp
     src/config/sources.cpp
 )
 target_include_directories(breakit_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
