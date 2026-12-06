@@ -89,6 +89,30 @@ std::vector<fs::path> resolveIncludes(const std::vector<std::string>& entries, c
     return dirs;
 }
 
+/**
+ * @brief Resolves each scenario's `stdin` against root, in place. A path that isn't an existing file adds a problem.
+ */
+void resolveStdin(std::vector<Scenario>& scenarios, const fs::path& root, std::vector<Problem>& problems) {
+    for (std::size_t i = 0; i < scenarios.size(); i++) {
+        Scenario& scenario = scenarios[i];
+        if (!scenario.stdin_path)
+            continue;
+
+        const std::string written = *scenario.stdin_path;
+        fs::path path = (root / written).lexically_normal();
+        std::error_code ec;
+        std::string key = "scenarios[" + std::to_string(i) + "].stdin";
+        std::string where = "scenario `" + scenario.name + "`: ";
+
+        if (fs::is_regular_file(path, ec))
+            scenario.stdin_path = path.string();
+        else if (fs::is_directory(path, ec))
+            problems.push_back({.key = key, .message = where + "stdin `" + written + "` is a folder, not a file"});
+        else
+            problems.push_back({.key = key, .message = where + "stdin file `" + written + "` does not exist"});
+    }
+}
+
 Loaded load(const fs::path& file) {
     Loaded loaded{};
 
@@ -109,6 +133,8 @@ Loaded load(const fs::path& file) {
         loaded.problems.push_back(toProblem(e));
 
     std::vector<fs::path> includes = resolveIncludes(cfg.includes, root, loaded.problems);
+    resolveStdin(cfg.scenarios, root, loaded.problems);
+    // TODO(#8): unique scenario names
 
     for (const auto& p : loaded.problems) {
         if (p.severity == Problem::Severity::Error)
@@ -123,7 +149,6 @@ Loaded load(const fs::path& file) {
     };
     loaded.config = Config {
         .project = project,
-        // TODO(#8):  scenarios: unique names, stdin_path resolved and existing
         .scenarios = cfg.scenarios,
     };
     return loaded;
