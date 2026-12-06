@@ -5,6 +5,8 @@ FetchContent_Declare(Catch2
     GIT_TAG        v3.7.1
     GIT_SHALLOW    TRUE
 )
+# Unique test names from __LINE__: __COUNTER__ is a C2y extension that clang warns about in every TEST_CASE.
+set(CATCH_CONFIG_NO_COUNTER ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(Catch2)
 
 add_executable(breakit_tests
