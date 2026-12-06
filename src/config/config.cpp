@@ -3,6 +3,7 @@
 #include "config/sources.hpp"
 #include "cord.hpp"
 #include "model/scenario.hpp"
+#include <unordered_set>
 
 namespace fs = std::filesystem;
 
@@ -113,6 +114,20 @@ void resolveStdin(std::vector<Scenario>& scenarios, const fs::path& root, std::v
     }
 }
 
+/**
+ * @brief Adds a problem for each scenario whose name an earlier scenario already uses.
+ */
+void ensureUniqueScenarioNames(const std::vector<Scenario>& scenarios, std::vector<Problem>& problems) {
+    std::unordered_set<std::string> seen{};
+    for (std::size_t i = 0; i < scenarios.size(); i++) {
+        if (!seen.insert(scenarios[i].name).second)
+            problems.push_back({
+                .key = "scenarios[" + std::to_string(i) + "].name",
+                .message = "two scenarios are named `" + scenarios[i].name + "`: each name must be unique",
+            });
+    }
+}
+
 Loaded load(const fs::path& file) {
     Loaded loaded{};
 
@@ -134,7 +149,7 @@ Loaded load(const fs::path& file) {
 
     std::vector<fs::path> includes = resolveIncludes(cfg.includes, root, loaded.problems);
     resolveStdin(cfg.scenarios, root, loaded.problems);
-    // TODO(#8): unique scenario names
+    ensureUniqueScenarioNames(cfg.scenarios, loaded.problems);
 
     for (const auto& p : loaded.problems) {
         if (p.severity == Problem::Severity::Error)

@@ -158,6 +158,28 @@ TEST_CASE("a stdin that is not an existing file is an error naming the scenario 
     CHECK(missing->message.find("nope.txt") != std::string::npos);
 }
 
+TEST_CASE("a scenario name used twice is an error on the second one", "[config][load]") {
+    TempDir dir;
+    dir.file("src/main.c");
+    auto file = dir.file("breakit.cord", R"(
+        version = 1
+        sources = ["src/*.c"]
+        scenarios = [
+            { name = "long" },
+            { name = "short" },
+            { name = "long" },
+        ]
+    )");
+
+    auto loaded = load(file);
+
+    CHECK_FALSE(loaded.config.has_value());
+    CHECK(errorCount(loaded) == 1);
+    REQUIRE(hasError(loaded, "scenarios[2].name"));
+    auto duplicate = std::ranges::find(loaded.problems, "scenarios[2].name", &Problem::key);
+    CHECK(duplicate->message.find("long") != std::string::npos);
+}
+
 TEST_CASE("a sources entry that matches nothing is an error, and other checks still run", "[config][load]") {
     TempDir dir;
     auto file = dir.file("breakit.cord", R"(
