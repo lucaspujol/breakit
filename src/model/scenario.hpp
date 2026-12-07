@@ -14,7 +14,7 @@ namespace breakit {
 struct Scenario {
     std::string name;                      ///< Shown in reports, unique in a project.
     std::vector<std::string> args;         ///< Command-line arguments, without the program name.
-    std::optional<std::string> stdin_path; ///< File fed as stdin. Not named `stdin`: that is a macro.
+    std::optional<std::string> stdin_path; ///< File fed as stdin, resolved by config. Not named `stdin`: that is a macro.
     int expect_exit = 84;                  ///< Exit code expected when a call fails.
     double timeout = 3.0;                  ///< Seconds before a run counts as a hang.
 };
